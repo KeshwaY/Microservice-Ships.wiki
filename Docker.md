@@ -1,4 +1,3 @@
-# Docker
 Quick introduction to docker, so you don't get lost in our server.
 
 You can find proper documentation [here](https://docs.docker.com/).
