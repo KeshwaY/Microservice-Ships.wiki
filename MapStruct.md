@@ -27,8 +27,10 @@ Both types are rather similar, only the seat count attributes have different nam
 ## The mapper interface
 To generate a mapper for creating a `CarDto` object out of a `Car` object, a mapper interface needs to be defined:
 
-    @Mapper 
-        public interface CarMapper {
+    @Mapper(
+            componentModel = "spring"
+    )
+    public interface CarMapper {
  
         CarMapper INSTANCE = Mappers.getMapper( CarMapper.class ); 
  
