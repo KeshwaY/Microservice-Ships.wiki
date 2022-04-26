@@ -1,5 +1,3 @@
-# Hooks Installation
-
 1. By default, git hooks are contained in the folder `/.git/hooks` and are stored locally.
 
 
