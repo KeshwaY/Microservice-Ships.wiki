@@ -5,7 +5,7 @@ Let's assume we have a class representing cars (e.g. a JPA entity) and an accomp
 
 Both types are rather similar, only the seat count attributes have different names and the type attribute is of a special enum type in the `Car` class but is a plain string in the DTO.
 
-
+``` java
     public class Car {
  
         private String make;
@@ -23,10 +23,12 @@ Both types are rather similar, only the seat count attributes have different nam
  
          //constructor, getters, setters etc.
     }
+```
 
 ## The mapper interface
 To generate a mapper for creating a `CarDto` object out of a `Car` object, a mapper interface needs to be defined:
 
+``` java
     @Mapper(
             componentModel = "spring"
     )
@@ -37,6 +39,7 @@ To generate a mapper for creating a `CarDto` object out of a `Car` object, a map
         @Mapping(source = "numberOfSeats", target = "seatCount")
         CarDto carToCarDto(Car car); 
     }
+```
 
 The `@Mapper` annotation marks the interface as mapping interface and lets the `MapStruct` processor kick in during compilation.
 
@@ -53,6 +56,7 @@ An instance of the interface implementation can be retrieved from the Mappers cl
 ## Using the mapper
 Based on the mapper interface, clients can perform object mappings in a very easy and type-safe manner:
 
+``` java
     @Test
     public void shouldMapCarToDto() {
         //given
@@ -67,4 +71,5 @@ Based on the mapper interface, clients can perform object mappings in a very eas
         assertThat( carDto.getSeatCount() ).isEqualTo( 5 );
         assertThat( carDto.getType() ).isEqualTo( "SEDAN" );
     }
+```
 
